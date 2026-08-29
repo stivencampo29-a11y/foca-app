@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOCA - Mi Tercer Página Web</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. ENCABEZADO Y BARRA DE NAVEGACIÓN -->
+<header class="encabezado-principal">
+    <nav class="navegacion-principal" id="barra-navegacion">
+        <!-- Botón de Notificaciones FOCA -->
+        <div id="btn-notificaciones-foca" 
+             onclick="togglePanelNotificaciones(event)" 
+             style="position: relative; cursor: pointer; display: flex; align-items: center;" 
+             title="Centro de Notificaciones">
+            
+            <span style="font-size: 36px;">🦭</span>
+            <span id="badge-notificaciones" style="display: none; position: absolute; top: -4px; right: 0; background: #ff3b30; color: white; font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 10px; border: 2px solid #fff;">0</span>
+
+            <!-- VENTANA DESPLEGABLE DE NOTIFICACIONES (Se abre al hacer clic) -->
+            <div id="panel-notificaciones-foca" 
+                 style="display: none; position: absolute; top: 48px; left: 0; width: 320px; max-height: 400px; overflow-y: auto; background: rgba(20, 20, 20, 0.95); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); z-index: 9999; padding: 10px; color: #ffffff;" 
+                 onclick="event.stopPropagation();">
+                <!-- Aquí se renderizarán las notificaciones dinámicamente -->
+            </div>
+        </div>
+
+            <!-- Botones de navegación -->
+            <div class="contenedor-botones-nav">
+                <button onclick="abrirModalAutenticacion()" class="btn-nav" id="btn-login">🔑 Iniciar Sesión</button>
+                <button class="btn-nav" id="btn-noticias">📰 Noticias</button>
+                <button onclick="abrirVisorReels()" style="background: linear-gradient(45deg, #ff007f, #7928ca); color: #ffffff; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(255, 0, 127, 0.3);">
+    🎬 Reels
+</button>
+                <button class="btn-nav btn-solo-icono" id="btn-ajustes" title="Ajustes">⚙️</button>
+              <button onclick="abrirPanelAdmin()" class="btn-nav btn-admin-nav" style="position: relative; background: rgba(0, 102, 204, 0.15) !important; color: #0066cc !important; font-weight: bold; border-radius: 12px; border: 1px solid rgba(0, 102, 204, 0.3);" title="Panel de Moderación">
+    🛡️ Admin
+    <!-- Indicador de denuncias pendientes -->
+    <span id="badge-admin-denuncias" style="display: none; position: absolute; top: -5px; right: -5px; background: #ff3b30; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 10px; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">0</span>
+</button>
+            </div>
+
+<!-- MENÚ DESPLEGABLE DE AJUSTES -->
+<div id="menu-desplegable-ajustes" class="menu-ajustes" style="display: none; position: absolute; top: 60px; right: 20px; z-index: 1000; width: 270px; padding: 12px; border-radius: 16px;">
+<!-- CONTENEDOR PRINCIPAL DEL MENÚ DE AJUSTES -->
+<div class="menu-ajustes-contenedor" style="display: flex; flex-direction: column; gap: 14px; max-width: 480px; width: 100%; max-height: 75vh; overflow-y: auto; padding: 12px 6px; margin: 0 auto; box-sizing: border-box;">
+
+    <!-- 🎨 SECCIÓN 1: APARIENCIA -->
+    <div style="background: rgba(125, 125, 125, 0.07); padding: 14px; border-radius: 14px; border: 1px solid rgba(125, 125, 125, 0.12);">
+        <h4 style="margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #0066cc; font-weight: 700; text-align: center;">🎨 Apariencia</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button id="btn-toggle-modo-oscuro" style="width: 100%; padding: 12px; background: rgba(125, 125, 125, 0.1); border: none; border-radius: 10px; color: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center;">
+                <span style="text-align: left; font-size: 16px;">🌙</span>
+                <span style="text-align: center;">Modo Oscuro</span>
+                <span></span>
+            </button>
+            <button id="btn-cambiar-fondo" style="width: 100%; padding: 12px; background: rgba(125, 125, 125, 0.1); border: none; border-radius: 10px; color: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center;">
+                <span style="text-align: left; font-size: 16px;">🖼️</span>
+                <span style="text-align: center;">Fondo de Pantalla</span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ℹ️ SECCIÓN 2: SOPORTE Y LEGAL -->
+<div style="background: rgba(125, 125, 125, 0.07); padding: 14px; border-radius: 14px; border: 1px solid rgba(125, 125, 125, 0.12);">
+    <h4 style="margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #28a745; font-weight: 700; text-align: center;">ℹ️ Información & Soporte</h4>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+        <button type="button" id="btn-ayuda" onclick="abrirModalAyudaFoca(event)" style="width: 100%; padding: 12px; background: rgba(125, 125, 125, 0.1); border: none; border-radius: 10px; color: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center;">
+            <span style="text-align: left; font-size: 16px;">❓</span>
+            <span style="text-align: center;">Centro de Ayuda & Reportes</span>
+            <span></span>
+        </button>
+        <button type="button" id="btn-politicas" onclick="abrirModalPoliticasFoca(event)" style="width: 100%; padding: 12px; background: rgba(125, 125, 125, 0.1); border: none; border-radius: 10px; color: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center;">
+            <span style="text-align: left; font-size: 16px;">⚖️</span>
+            <span style="text-align: center;">Términos & Políticas de Privacidad</span>
+            <span></span>
+        </button>
+    </div>
+</div>
+
+<!-- VENTANA TÁCTIL PARA REDACTAR EL REPORTE -->
+<div id="modal-caja-reporte-foca" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 99999999; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
+    <div style="background: rgba(18, 24, 38, 0.96); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px; width: 100%; max-width: 400px; padding: 20px; color: #ffffff; font-family: system-ui, -apple-system, sans-serif; box-sizing: border-box;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+            <h3 style="margin: 0; font-size: 16px; color: #28a745;">🛠️ Centro de Ayuda & Reportes</h3>
+            <button type="button" onclick="cerrarModalAyudaFoca(event)" style="background: rgba(255,255,255,0.1); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: bold; font-size: 14px;">✕</button>
+        </div>
+        <p style="margin: 0 0 12px 0; font-size: 12.5px; opacity: 0.85; line-height: 1.4;">Descríbenos el problema o sugerencia técnica que has detectado:</p>
+        <textarea id="texto-area-reporte-foca" rows="4" placeholder="Escribe aquí los detalles..." style="width: 100%; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 10px; color: #ffffff; font-size: 13.5px; resize: none; outline: none; box-sizing: border-box; margin-bottom: 14px; font-family: inherit;"></textarea>
+        <div style="display: flex; gap: 10px;">
+            <button type="button" onclick="cerrarModalAyudaFoca(event)" style="flex: 1; padding: 11px; background: rgba(255, 255, 255, 0.1); border: none; border-radius: 10px; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;">Cancelar</button>
+            <button type="button" onclick="guardarReporteDesdeModal(event)" style="flex: 1.3; padding: 11px; background: #28a745; border: none; border-radius: 10px; color: #ffffff; font-size: 13px; font-weight: 700; cursor: pointer;">🚀 Enviar Reporte</button>
+        </div>
+    </div>
+</div>
+
+    <!-- 🛠️ SECCIÓN 3: MANTENIMIENTO DE DATOS -->
+    <div style="background: rgba(125, 125, 125, 0.07); padding: 14px; border-radius: 14px; border: 1px solid rgba(125, 125, 125, 0.12);">
+        <h4 style="margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #d9a000; font-weight: 700; text-align: center;">🛠️ Mantenimiento de Datos</h4>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button id="btn-vaciar-notificaciones" style="width: 100%; padding: 12px; background: rgba(125, 125, 125, 0.1); border: none; border-radius: 10px; color: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center;">
+                <span style="text-align: left; font-size: 16px;">🔔</span>
+                <span style="text-align: center;">Vaciar Notificaciones Recibidas</span>
+                <span></span>
+            </button>
+            <button id="btn-borrar-historial-chat" style="width: 100%; padding: 12px; background: rgba(125, 125, 125, 0.1); border: none; border-radius: 10px; color: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center;">
+                <span style="text-align: left; font-size: 16px;">💬</span>
+                <span style="text-align: center;">Borrar Historial General de Chats</span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 🚨 SECCIÓN 4: ZONA DANGER -->
+    <div style="background: rgba(220, 53, 69, 0.06); padding: 14px; border-radius: 14px; border: 1px solid rgba(220, 53, 69, 0.18);">
+        <h4 style="margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #dc3545; font-weight: 700; text-align: center;">🚨 Zona de Cuenta</h4>
+        <button id="btn-eliminar-cuenta" style="width: 100%; padding: 12px; background: #dc3545; color: #ffffff; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.01)'" onmouseout="this.style.transform='scale(1)'">
+            <span style="text-align: left; font-size: 16px;">🗑️</span>
+            <span style="text-align: center;">Eliminar Cuenta y Datos Locales</span>
+            <span></span>
+        </button>
+    </div>
+
+</div>
+        </nav>
+    </header>
+
+    <!-- 2. CONTENEDOR PRINCIPAL (Perfil + Muro + Noticias) -->
+    <main class="contenedor-principal">
+
+        <!-- VISTA DE INICIO (Perfil + Creador + Muro) -->
+        <div id="seccion-inicio" style="width: 100%;">
+            
+<!-- Perfil -->
+<aside class="columna-perfil" id="seccion-perfil">
+    <div class="tarjeta-perfil" style="opacity: 0; transition: opacity 0.3s ease;">
+        <div class="contenido-perfil">
+            <div class="foto-perfil-wrapper">
+                <!-- 🟢 Foto de perfil limpia: abre el menú modal al hacer clic/tap -->
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300" 
+                     alt="Foto de perfil" 
+                     class="foto-perfil" 
+                     id="foto-usuario"
+                     onclick="abrirOpcionesFotoPerfil(event)"
+                     style="cursor: pointer;"
+                     title="Gestionar foto de perfil">
+
+                <!-- Input file oculto para cargar nueva imagen -->
+                <input type="file" id="input-cambiar-foto-perfil" accept="image/*" style="display: none;">
+            </div>
+            
+            <h2 class="nombre-usuario" id="nombre-usuario">Usuario FOCA</h2>
+            <p class="profesion-usuario" id="profesion-usuario">💻 Desarrollador Web</p>
+            <p class="ubicacion-usuario" id="ubicacion-usuario">📍 Alicante, España</p>
+            
+            <div class="estadisticas-perfil">
+                <div class="stat-item">
+                    <span class="stat-numero" id="stat-publicaciones">0</span>
+                    <span class="stat-etiqueta">Publicaciones</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-numero" id="stat-amigos">128</span>
+                    <span class="stat-etiqueta">Amigos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+                        <!-- MÓDULO ÁLBUM DE FOTOS EN EL PERFIL -->
+                        <div class="seccion-album-perfil">
+                            <div class="cabecera-album">
+                                <strong>📸 Álbum de Fotos (<span id="contador-fotos-album">0</span>)</strong>
+                                <label for="input-subir-foto-album" class="btn-subir-album" title="Subir foto al álbum">
+                                    ➕ Subir
+                                    <input type="file" id="input-subir-foto-album" accept="image/*" style="display: none;">
+                                </label>
+                            </div>
+
+                            <!-- Mosaico limitado a 4 fotos -->
+                            <div id="mosaico-album-perfil" class="mosaico-album">
+                                <p class="album-vacio-texto">No hay fotos en tu álbum.</p>
+                            </div>
+
+                            <!-- Botón Ver Más (Oculto por defecto) -->
+<button id="btn-ver-mas-fotos" style="display: none; width: 100%; margin-top: 10px; padding: 8px; border-radius: 8px; border: none; background: rgba(0, 102, 204, 0.1); color: #0066cc; font-weight: bold; cursor: pointer;">
+    🔍 Ver más
+</button>
+                        </div>
+
+                        <button class="btn-editar-perfil" id="btn-editar-perfil">✏️ Editar Perfil</button>
+                    </div>
+                </div>
+            </aside>
+
+<!-- 1. VISTA DE INICIO / PERFIL PERSONAL -->
+        <div id="seccion-inicio" style="width: 100%;">
+
+            <!-- CAJA 1: CREADOR EN EL MURO PERSONAL -->
+            <div class="tarjeta-creador" style="padding: 20px; border-radius: 18px; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+                    <img id="foto-mini-creador-perfil" src="" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #0066cc;">
+                    <strong style="font-size: 15px; color: #1c1e21;">¿Qué estás pensando?</strong>
+                </div>
+
+                <textarea id="input-publicacion-perfil" placeholder="Escribe algo en tu perfil..." style="width: 100%; min-height: 90px; max-height: 180px; resize: none; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.8) !important; color: #1c1e21 !important; font-size: 15px; line-height: 1.5; outline: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.06); box-sizing: border-box; overflow-y: auto;"></textarea>
+
+                <div id="vista-previa-contenedor-perfil" style="display: none; margin-top: 12px; position: relative;">
+                    <div id="media-vista-previa-perfil"></div>
+                    <button id="btn-quitar-media-perfil" style="position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer;">✕</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+                    <label for="input-media-publicacion-perfil" style="cursor: pointer; padding: 8px 16px; background: rgba(255,255,255,0.5); backdrop-filter: blur(4px); border-radius: 20px; border: 1px solid rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; color: #0066cc; transition: all 0.2s ease;">
+                        📷 Foto / Video
+                    </label>
+                    <input type="file" id="input-media-publicacion-perfil" accept="image/*,video/*" multiple style="display: none;">
+
+                    <button id="btn-publicar-perfil" style="padding: 9px 22px; background: #0066cc; color: white; border: none; border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,102,204,0.3);">
+                        Publicar
+                    </button>
+                </div>
+            </div>
+
+            <!-- PUBLICACIONES DE TU PERFIL -->
+            <section id="muro-publicaciones-perfil">
+                <!-- Se cargan solo tus publicaciones -->
+            </section>
+
+        </div> <!-- Fin de seccion-inicio -->
+
+
+        <!-- 2. VISTA DE NOTICIAS / EXPLORAR -->
+        <div id="seccion-noticias" style="display: none; width: 100%;">
+
+
+            <!-- BLOQUE DE HISTORIAS Y COMUNIDAD -->
+            <div class="cabecera-fija-noticias" style="margin-bottom: 20px;">
+
+                <!-- BARRA DE HISTORIAS -->
+                <div class="carrusel-historias-contenedor" style="margin-bottom: 20px; overflow-x: auto; padding: 10px 0; display: flex; gap: 14px; scrollbar-width: none;">
+                    <div onclick="abrirCreadorHistoria()" style="flex: 0 0 auto; text-align: center; cursor: pointer;">
+                        <div style="width: 66px; height: 66px; border-radius: 50%; padding: 3px; background: rgba(125,125,125,0.2); position: relative; display: flex; align-items: center; justify-content: center;">
+                            <img id="foto-mi-historia" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                            <div style="position: absolute; bottom: 0; right: 0; background: #0066cc; color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; border: 2px solid #1a1a1a;">+</div>
+                        </div>
+                        <span style="font-size: 11px; margin-top: 6px; display: block; opacity: 0.9;">Tu historia</span>
+                    </div>
+
+                    <div id="lista-historias-amigos" style="display: flex; gap: 14px;"></div>
+                </div>
+
+                <!-- EXPLORAR COMUNIDAD -->
+                <section class="tarjeta-creador">
+                    <h3 style="margin: 0 0 10px 0; color: #1c1e21; font-size: 18px;">🔍 Explorar Comunidad FOCA</h3>
+                    <input type="text" id="input-buscador-usuarios" placeholder="Buscar personas por nombre o profesión..." style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; box-sizing: border-box; margin-bottom: 12px;">
+
+                    <div style="position: relative; display: flex; align-items: center; gap: 8px;">
+                        <button id="btn-carrusel-prev" onclick="moverCarruselUsuarios(-1)" style="background: #e4e6eb; border: none; border-radius: 50%; width: 36px; height: 36px; font-weight: bold; cursor: pointer; font-size: 16px; flex-shrink: 0;">❮</button>
+                        <div id="contenedor-usuarios-explorar" class="grid-tarjetas-usuarios" style="flex-grow: 1;"></div>
+                        <button id="btn-carrusel-next" onclick="moverCarruselUsuarios(1)" style="background: #e4e6eb; border: none; border-radius: 50%; width: 36px; height: 36px; font-weight: bold; cursor: pointer; font-size: 16px; flex-shrink: 0;">❯</button>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- CABECERA STALKER -->
+            <div id="cabecera-stalker" style="display: none; margin-bottom: 15px;">
+                <button id="btn-volver-noticias-general" style="padding: 8px 14px; background: #e4e6eb; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">↩️ Volver a Noticias Generales</button>
+                <h3 id="titulo-muro-stalker" style="margin-top: 12px; color: #0066cc;"></h3>
+            </div>
+
+            <!-- UNICO MURO GENERAL DE NOTICIAS -->
+            <section id="muro-publicaciones-noticias">
+                <!-- Se cargan todas las publicaciones generales -->
+            </section>
+
+        </div> <!-- Fin de seccion-noticias -->
+<!-- SECCIÓN 2: VENTANA INDEPENDIENTE DE CONVERSACIÓN -->
+<section id="seccion-ventana-chat" class="contenedor-ancho-foca" style="display: none;">
+    <div class="contenedor-cristal-chat" style="border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; height: 75vh;">
+        
+        <!-- CABECERA DE LA CONVERSACIÓN -->
+        <div style="padding: 12px 18px; background: rgba(0, 102, 204, 0.85); backdrop-filter: blur(4px); color: white; display: flex; align-items: center; justify-content: space-between; border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.4);">
+            
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button id="btn-volver-lista-chat" style="background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.6); color: white; width: 36px; height: 36px; border-radius: 50%; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;" title="Volver a la lista de amigos">
+                    ⬅️
+                </button>
+                
+                <div style="position: relative;">
+                    <img id="chat-cabecera-foto" src="" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.9);">
+                    <span id="chat-cabecera-indicador" style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #42b72a; border: 2px solid white; border-radius: 50%;"></span>
+                </div>
+                
+                <div>
+                    <h3 id="chat-cabecera-nombre" style="margin: 0; font-size: 15px; font-weight: 600;">Nombre Amigo</h3>
+                    <span id="chat-cabecera-estado" style="font-size: 11px; opacity: 0.85;">En línea</span>
+                </div>
+            </div>
+
+            <button id="btn-cerrar-ventana-chat" style="background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.6); color: white; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;" title="Cerrar chat">
+                ✖️
+            </button>
+        </div>
+
+        <!-- ÁREA CENTRAL DE MENSAJES -->
+        <div id="contenedor-mensajes-chat" style="flex-grow: 1; padding: 18px; overflow-y: auto; background: rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; gap: 10px;">
+            <!-- Los mensajes se renderizan aquí -->
+        </div>
+
+        <!-- BARRA INFERIOR DE ESCRITURA -->
+         
+        <div style="padding: 12px 16px; background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(4px); border-top: 1px solid rgba(255, 255, 255, 0.4); display: flex; gap: 10px;">
+            <input type="text" id="input-mensaje-chat" placeholder="Escribe un mensaje..." style="flex-grow: 1; padding: 10px 18px; border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.8); outline: none; font-size: 14px; background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(4px);">
+          <!-- ÁREA DE ENTRADA DE TEXTO Y EMOJIS EN LA VENTANA DE CHAT -->
+<div class="contenedor-input-chat" style="position: relative; display: flex; align-items: center; gap: 8px;">
+    
+    <!-- MENÚ DESPLEGABLE DE EMOJIS (OCULTO POR DEFECTO) -->
+    <div id="menu-emojis-chat" class="menu-emojis-flotante" style="display: none;">
+        <div class="categorias-emojis">
+            <span class="categoria-emoji-item" onclick="filtrarCategoriaEmojis('caras')">😀</span>
+            <span class="categoria-emoji-item" onclick="filtrarCategoriaEmojis('gestos')">👍</span>
+            <span class="categoria-emoji-item" onclick="filtrarCategoriaEmojis('corazones')">❤️</span>
+            <span class="categoria-emoji-item" onclick="filtrarCategoriaEmojis('objetos')">🎉</span>
+        </div>
+        <div id="grid-emojis-lista" class="grid-emojis">
+            <!-- Los emojis se cargan dinámicamente con JavaScript -->
+        </div>
+    </div>
+
+    <!-- BOTÓN PARA ABRIR EL MENÚ DE EMOJIS -->
+    <button type="button" id="btn-toggle-emojis" class="btn-icono-chat" onclick="toggleMenuEmojisChat()">😊</button>
+            <button id="btn-enviar-mensaje-chat" style="padding: 10px 22px; background: rgba(0, 102, 204, 0.85); color: white; border: none; border-radius: 25px; font-weight: bold; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);">Enviar 🚀</button>
+  
+        </div>
+    
+
+    
+
+</section>
+
+    </main>
+
+    <!-- MODAL INFORMATIVO REUTILIZABLE -->
+    <div id="modal-info" class="modal-overlay" style="display: none;">
+        <div class="modal-contenido-info">
+            <button class="btn-cerrar-info" id="btn-cerrar-info">&times;</button>
+            <h3 id="info-titulo">Título</h3>
+            <div id="info-cuerpo" class="info-cuerpo-texto">
+                <!-- El contenido dinámico aparecerá aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Archivo JavaScript principal -->
+    <script src="script.js"></script>
+
+    <!-- CONTENEDOR DE BURBUJAS FLOTANTES DE CHAT -->
+<div id="contenedor-burbujas-chat" class="contenedor-burbujas-flotantes"></div>
+
+<!-- MODAL DE ADMINISTRADOR: REVISIÓN DE DENUNCIAS -->
+<div id="modal-panel-admin" class="modal-admin-overlay" style="display: none;">
+    <div class="modal-admin-contenido">
+        <div class="modal-admin-cabecera">
+            <h3>🛡️ Panel de Moderación / Denuncias</h3>
+            <button onclick="cerrarPanelAdmin()" class="btn-cerrar-modal">&times;</button>
+        </div>
+        <div id="lista-denuncias-admin" class="modal-admin-cuerpo">
+            <!-- Las denuncias pendientes se renderizan aquí dinámicamente -->
+        </div>
+    </div>
+</div>
+
+<div id="modal-autenticacion" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); z-index: 999999; align-items: center; justify-content: center; padding: 20px;">
+    
+    <div style="background: rgba(22, 28, 36, 0.98); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 20px; max-width: 420px; width: 100%; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); color: #ffffff; position: relative; font-family: system-ui, sans-serif;">
+        
+        <!-- Botón para cerrar modal -->
+        <button onclick="cerrarModalAutenticacion()" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.1); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 14px; cursor: pointer; font-weight: bold;">✕</button>
+
+        <!-- CABECERA CON PESTAÑAS (LOGIN / REGISTRO) -->
+        <div style="display: flex; gap: 10px; margin-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
+            <button id="tab-login" onclick="cambiarTabAuth('login')" style="flex: 1; background: transparent; border: none; color: #0066cc; font-size: 16px; font-weight: bold; cursor: pointer; border-bottom: 2px solid #0066cc; padding-bottom: 6px;">Iniciar Sesión</button>
+            <button id="tab-registro" onclick="cambiarTabAuth('registro')" style="flex: 1; background: transparent; border: none; color: rgba(255,255,255,0.5); font-size: 16px; font-weight: bold; cursor: pointer; border-bottom: 2px solid transparent; padding-bottom: 6px;">Registrarse</button>
+        </div>
+
+        <!-- FORMULARIO DE INICIO DE SESIÓN / REGISTRO -->
+        <form id="form-autenticacion" onsubmit="procesarAutenticacion(event)" style="display: flex; flex-direction: column; gap: 14px;">
+            
+            <!-- Campo Nombre (Solo visible en Registro) -->
+            <div id="grupo-campo-nombre" style="display: none; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; opacity: 0.8; font-weight: 600;">Nombre Completo</label>
+                <input type="text" id="auth-nombre" placeholder="Tu nombre o apodo" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; font-size: 14px; outline: none; box-sizing: border-radius;">
+            </div>
+
+            <!-- Campo Correo -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; opacity: 0.8; font-weight: 600;">Correo Electrónico</label>
+                <input type="email" id="auth-email" required placeholder="ejemplo@correo.com" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+            </div>
+
+            <!-- Campo Contraseña -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 12px; opacity: 0.8; font-weight: 600;">Contraseña</label>
+                <input type="password" id="auth-password" required placeholder="••••••••" style="width: 100%; padding: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+            </div>
+
+            <!-- CASILLA CAPTCHA "NO SOY UN ROBOT" -->
+            <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
+                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px;">
+                    <input type="checkbox" id="auth-captcha" style="width: 18px; height: 18px; cursor: pointer; accent-color: #0066cc;">
+                    <span>No soy un robot</span>
+                </label>
+                <span style="font-size: 20px; opacity: 0.7;">🤖</span>
+            </div>
+
+            <!-- Botón de Envío Principal -->
+            <button type="submit" id="btn-submit-auth" style="margin-top: 8px; width: 100%; padding: 12px; background: #0066cc; color: #ffffff; border: none; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; transition: background 0.2s;">
+                Iniciar Sesión
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- CONTENEDOR FLOTANTE DE REELS A PANTALLA COMPLETA -->
+<div id="contenedor-reels" style="display: none; position: fixed; inset: 0; background: #000000; z-index: 99999; flex-direction: column; align-items: center; justify-content: center; font-family: system-ui, sans-serif;">
+
+    <!-- Botón para cerrar Reels y volver al Muro -->
+    <button onclick="cerrarReels()" style="position: absolute; top: 20px; left: 20px; z-index: 10; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; backdrop-filter: blur(5px);">
+        ✕ Volver al Muro
+    </button>
+
+    <!-- REPRODUCTOR DE REEL (FORMATO VERTICAL 9:16) -->
+    <div style="position: relative; width: 100%; max-width: 420px; height: 100vh; background: #111; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        
+        <!-- Video Principal (MOCK O REAL) -->
+        <video id="reel-video-element" src="https://assets.mixkit.co/videos/preview/mixkit-tree-branches-in-the-breeze-1187-large.mp4" loop autoplay muted style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onclick="togglePlayReel()"></video>
+
+        <!-- CAPA DE INFORMACIÓN (ABAJO A LA IZQUIERDA) -->
+        <div style="position: absolute; bottom: 30px; left: 16px; right: 80px; color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.8); z-index: 5;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <img id="reel-autor-foto" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #0066cc; object-fit: cover;">
+                <strong id="reel-autor-nombre" style="font-size: 15px;">@usuario_foca</strong>
+                <button style="background: #0066cc; color: #fff; border: none; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer;">Seguir</button>
+            </div>
+            <p id="reel-descripcion" style="font-size: 13.5px; margin: 0 0 8px 0; line-height: 1.4;">¡Mi primer Reel en la comunidad FOCA! 🔥🎬 #FOCA #Reels</p>
+            <div style="font-size: 12px; opacity: 0.8; display: flex; align-items: center; gap: 6px;">
+                🎵 <span id="reel-audio-nombre">Sonido original - FOCA Audio</span>
+            </div>
+        </div>
+
+        <!-- BOTONERA LATERAL DE INTERACCIÓN (DERECHA) -->
+        <div style="position: absolute; bottom: 40px; right: 16px; display: flex; flex-direction: column; gap: 20px; align-items: center; z-index: 5;">
+            <!-- Me Gusta -->
+            <button onclick="reaccionarReel('like')" style="background: rgba(0,0,0,0.4); border: none; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(5px);">
+                <span style="font-size: 22px;">❤️</span>
+                <span id="reel-likes-count" style="font-size: 11px; font-weight: bold; margin-top: 2px;">1.2k</span>
+            </button>
+            <!-- Comentarios -->
+            <button onclick="abrirComentariosReel()" style="background: rgba(0,0,0,0.4); border: none; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(5px);">
+                <span style="font-size: 22px;">💬</span>
+                <span id="reel-comments-count" style="font-size: 11px; font-weight: bold; margin-top: 2px;">348</span>
+            </button>
+            <!-- Compartir -->
+            <button onclick="compartirReel()" style="background: rgba(0,0,0,0.4); border: none; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(5px);">
+                <span style="font-size: 22px;">🔁</span>
+                <span style="font-size: 11px; font-weight: bold; margin-top: 2px;">Enviar</span>
+            </button>
+        </div>
+
+        <!-- CONTROLES DE NAVEGACIÓN (DESLIZAR UP/DOWN) -->
+        <div style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px;">
+            <button onclick="siguienteReel(-1)" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;">▲</button>
+            <button onclick="siguienteReel(1)" style="background: rgba(255,255,255,0.15); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;">▼</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- CONTENEDOR DE AVISOS ELEGANTES (TOASTS) -->
+<div id="contenedor-toast-foca"></div>
+
+</body>
+<template id="template-historia-carrusel">
+    <div class="historia-item-carrusel" onclick="">
+        <div class="historia-aro-gradiente">
+            <img src="" alt="Avatar" class="historia-avatar">
+        </div>
+        <span class="historia-nombre-autor"></span>
+    </div>
+</template>
+
+<!-- Plantilla para UNA Publicación en el Muro -->
+<template id="template-publicacion-muro">
+    <div class="tarjeta-post-muro" data-post-id="">
+        <!-- Cabecera -->
+        <div class="post-cabecera">
+            <img src="" alt="Avatar" class="post-autor-avatar">
+            <div class="post-autor-info">
+                <strong class="post-autor-nombre"></strong>
+                <p class="post-subtitulo"></p>
+                <p class="post-fecha"></p>
+            </div>
+            <button class="btn-opciones-post">···</button>
+        </div>
+
+        <!-- Contenido -->
+        <p class="post-texto-principal"></p>
+        <div class="post-media-contenedor"></div> <!-- Aquí el JS inyectará fotos/videos -->
+
+        <!-- Interacciones -->
+        <div class="post-interacciones">
+            <div class="contenedor-reaccion-wrapper">
+                <!-- Panel Flotante de Emojis -->
+                <div class="panel-reacciones-flotante">
+                    <span class="emoji-reaccion" data-reaccion="love">❤️</span>
+                    <span class="emoji-reaccion" data-reaccion="fire">🔥</span>
+                    <span class="emoji-reaccion" data-reaccion="wow">😮</span>
+                    <span class="emoji-reaccion" data-reaccion="haha">😂</span>
+                    <span class="emoji-reaccion" data-reaccion="clap">👏</span>
+                </div>
+                <!-- Botón Principal -->
+                <button class="btn-interaccion btn-like-principal">👍 <span class="like-contador">0</span></button>
+            </div>
+            <button class="btn-interaccion btn-comentar">💬 <span class="comentario-contador">0</span></button>
+            <button class="btn-interaccion btn-compartir">🔁</button>
+        </div>
+    </div>
+</template>
+</html>

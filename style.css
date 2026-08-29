@@ -1,0 +1,2618 @@
+/* ==========================================
+   1. CONFIGURACIÓN GENERAL
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #1c1e21;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================
+   2. ENCABEZADO Y BARRA DE NAVEGACIÓN
+   ========================================== */
+
+/* Barra en Modo Claro (Cristal traslúcido) */
+.encabezado-principal {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* BARRA EN MODO OSCURO (Misma transparencia y tono que las tarjetas) */
+body.modo-oscuro .encabezado-principal {
+    background-color: rgba(20, 20, 25, 0.75) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navegacion-principal {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    position: relative;
+}
+
+/* Logo de la marca */
+.logo-marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0066cc;
+    user-select: none;
+}
+
+body.modo-oscuro .logo-marca {
+    color: #3399ff !important;
+}
+
+.icono-logo {
+    font-size: 24px;
+}
+
+/* Contenedor de botones a la derecha */
+.contenedor-botones-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Estilo de los botones navegacion */
+.btn-nav {
+    background: transparent;
+    border: none;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #65676b;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+}
+
+/* Texto de botones en modo oscuro */
+body.modo-oscuro .btn-nav {
+    color: #f0f2f5 !important;
+}
+
+/* El :hover SOLO se aplica en ordenadores con ratón */
+@media (hover: hover) {
+    .btn-nav:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        color: #0066cc;
+    }
+    
+    body.modo-oscuro .btn-nav:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        color: #66b2ff !important;
+    }
+}
+
+/* Efecto instantáneo al pulsar con el dedo en móviles (sin congelarse) */
+.btn-nav:active {
+    background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.modo-oscuro .btn-nav:active {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Mantiene el tamaño adecuado de la tuerca de ajustes */
+.btn-solo-icono {
+    font-size: 20px !important;
+    padding: 8px 10px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Adaptación responsive para cabecera en móviles */
+@media (max-width: 768px) {
+    .navegacion-principal {
+        padding: 8px 10px;
+    }
+
+    .texto-logo {
+        display: none;
+    }
+
+    .btn-nav {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .btn-solo-icono {
+        font-size: 20px !important;
+        padding: 6px 8px !important;
+    }
+}
+/* ==========================================
+   3. CONTENEDOR Y MENÚ DESPLEGABLE DE AJUSTES
+   ========================================== */
+.wrapper-ajustes {
+    position: relative !important;
+    display: inline-block;
+}
+
+.menu-ajustes {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    background-color: rgba(255, 255, 255, 0.98) !important; /* Casi 100% opaco */
+    border: 1px solid #e4e6eb;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    z-index: 10000;
+    width: 260px;
+}
+
+.menu-ajustes h4 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #8a8d91;
+}
+
+.btn-opcion-ajustes {
+    width: 100%;
+    text-align: left;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #1c1e21;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+@media (hover: hover) {
+    .btn-opcion-ajustes:hover {
+        background-color: #f2f2f2;
+    }
+}
+
+/* Ajuste desplegable en móviles */
+@media (max-width: 768px) {
+    .menu-ajustes {
+        right: -6px !important;
+        width: 250px !important;
+    }
+}
+
+
+/* ==========================================
+   4. MODAL INFORMATIVO FLOTANTE
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.modal-contenido-info {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    animation: aparecerModal 0.25s ease-out;
+}
+
+@keyframes aparecerModal {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.btn-cerrar-info {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: #8a8d91;
+    cursor: pointer;
+}
+
+.modal-contenido-info h3 {
+    margin-bottom: 16px;
+    font-size: 18px;
+    color: #1c1e21;
+}
+
+.info-cuerpo-texto {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b4c4e;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.info-cuerpo-texto p {
+    margin-bottom: 12px;
+}
+
+/* Botones de selección de fondos */
+.grid-fondos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.btn-fondo-opcion {
+    padding: 16px 10px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    transition: transform 0.2s;
+}
+
+.btn-fondo-opcion:hover {
+    transform: scale(1.03);
+}
+
+.btn-mar {
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400');
+}
+
+.btn-bosque {
+    background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=400');
+}
+
+.seccion-subir-fondo {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.btn-subir-fondo-label {
+    display: inline-block;
+    width: 100%;
+    padding: 12px;
+    background-color: #0066cc;
+    color: #ffffff;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-subir-fondo-label:hover {
+    background-color: #0052a3;
+}
+
+/* ==========================================
+   5. REGLAS COMPLEMENTARIAS MODO OSCURO
+   ========================================== */
+body.modo-oscuro .encabezado-principal {
+    background-color: rgba(20, 20, 25, 0.90) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+body.modo-oscuro .encabezado-principal .btn-nav {
+    color: #f0f2f5 !important;
+}
+
+body.modo-oscuro .menu-ajustes {
+    background-color: rgba(25, 25, 30, 0.98) !important; /* Menú de ajustes 98% opaco en oscuro */
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+}
+
+body.modo-oscuro .btn-opcion-ajustes {
+    color: #f0f2f5 !important;
+}
+
+@media (hover: hover) {
+    body.modo-oscuro .btn-opcion-ajustes:hover {
+        background-color: rgba(255, 255, 255, 0.1) !important;
+    }
+}
+
+
+/* ==========================================
+   ADAPTACIÓN DEL MODAL INFO A MODO OSCURO
+   ========================================== */
+
+/* 🌙 Ventana del modal en Modo Oscuro (Mismo tono que tu menú de ajustes) */
+body.modo-oscuro .modal-contenido-info {
+    background-color: rgba(25, 25, 30, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* 🌙 Título del modal en Modo Oscuro */
+body.modo-oscuro .modal-contenido-info h3,
+body.modo-oscuro #info-titulo {
+    color: #ffffff !important;
+}
+
+/* 🌙 Cuerpo del texto y párrafos en Modo Oscuro */
+body.modo-oscuro .info-cuerpo-texto,
+body.modo-oscuro .info-cuerpo-texto p,
+body.modo-oscuro .info-cuerpo-texto span,
+body.modo-oscuro .info-cuerpo-texto div {
+    color: #e4e6eb !important;
+}
+
+/* 🌙 Botón de cerrar (X) en Modo Oscuro */
+body.modo-oscuro .btn-cerrar-info {
+    color: #ffffff !important;
+    opacity: 0.8;
+}
+
+body.modo-oscuro .btn-cerrar-info:hover {
+    opacity: 1;
+}
+
+/* 🌙 Tarjeta interna de usuario bloqueado en Modo Oscuro */
+body.modo-oscuro .tarjeta-usuario-bloqueado {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+body.modo-oscuro .nombre-usuario-bloqueado {
+    color: #ffffff !important;
+}
+
+/* ==========================================
+   LAYOUT PRINCIPAL UNIFICADO
+   ========================================== */
+.contenedor-principal {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-content: center;
+    gap: 28px;
+}
+
+/* ==========================================
+   TRANSPARENCIA Y EFECTO CRISTAL (GLASS EFFECT)
+   ========================================== */
+.tarjeta-perfil, 
+.tarjeta-creador, 
+.menu-ajustes, 
+.modal-contenido-info,
+.contenedor-cristal-chat,
+.tarjeta-amigo-chat {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Textos informativos */
+.nombre-usuario {
+    font-size: 30px;
+    font-weight: 800;
+    color: #1c1e21;
+    margin-bottom: 6px;
+    text-align: center;
+    width: 100%;
+}
+
+.profesion-usuario {
+    font-size: 25px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 4px;
+    text-align: center;
+    width: 100%;
+}
+
+.ubicacion-usuario {
+    font-size: 20px;
+    color: #555555;
+    margin-bottom: 22px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Estadísticas del perfil */
+.estadisticas-perfil {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 16px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    margin-bottom: 22px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-numero {
+    font-weight: 800;
+    font-size: 24px;
+    color: #1c1e21;
+}
+
+.stat-etiqueta {
+    font-size: 16px;
+    color: #444444;
+}
+
+.btn-editar-perfil {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    background-color: rgba(0, 102, 204, 0.60);
+    border: 1px solid rgba(0, 102, 204, 0.60);
+    border-radius: 10px;
+    font-weight: 700;
+    color: #042e59;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-editar-perfil:hover {
+    background-color: rgba(0, 102, 204, 0.25);
+}
+
+/* ==========================================
+   ESTILOS DEL CREADOR Y MURO (IMÁGENES ALTAS EN PC)
+   ========================================== */
+.tarjeta-creador, 
+.muro-publicaciones {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tarjeta-creador {
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.cabecera-creador {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.foto-mini-creador {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+}
+
+.cabecera-creador textarea {
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 16px;
+    resize: none;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.7);
+    transition: border-color 0.2s, background 0.2s;
+    box-sizing: border-box;
+}
+
+.cabecera-creador textarea:focus {
+    border-color: #0066cc;
+    background-color: #ffffff;
+}
+
+/* 📸 VISTA PREVIA Y PUBLICACIONES PUBLICADAS (ALTURA AMPLIADA Y SIN RECORTE) */
+.vista-previa-contenedor {
+    position: relative;
+    margin-top: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #000000; /* Fondo negro elegante si la imagen es alta o vertical */
+}
+
+.vista-previa-contenedor img,
+.vista-previa-contenedor video,
+.muro-publicaciones img,
+.muro-publicaciones video {
+    width: 100%;
+    height: auto;
+    max-height: 650px !important; /* 👈 ELEVAMOS LA ALTURA MÁXIMA EN PC */
+    object-fit: contain !important; /* 👈 MUESTRA LA IMAGEN COMPLETA SIN CORTAR BORDES */
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+
+.btn-quitar-media {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Botones inferiores creador */
+.acciones-creador {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-adjuntar-media {
+    padding: 10px 16px;
+    background-color: rgba(0, 102, 204, 0.15);
+    color: #0052a3;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-adjuntar-media:hover {
+    background-color: rgba(0, 102, 204, 0.25);
+}
+
+.btn-publicar-principal {
+    padding: 10px 24px;
+    background-color: #0066cc;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-publicar-principal:hover {
+    background-color: #004c99;
+}
+
+.muro-publicaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ==========================================
+   DISEÑO TRASLÚCIDO DE LOS 4 BOTONES MÁGICOS
+   ========================================== */
+.interacciones-post {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    margin-top: 14px;
+    padding-top: 12px;
+}
+
+.btn-interaccion {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2c3e50;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efecto al pasar el cursor por encima */
+.btn-interaccion:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Efecto al hacer clic */
+.btn-interaccion:active {
+    transform: translateY(0);
+}
+
+/* Estilo distintivo para el botón Eliminar */
+.btn-interaccion.btn-eliminar {
+    color: #d93025;
+    background: rgba(217, 48, 37, 0.08);
+    border-color: rgba(217, 48, 37, 0.2);
+}
+
+.btn-interaccion.btn-eliminar:hover {
+    background: rgba(217, 48, 37, 0.18);
+    color: #a50e0e;
+}
+
+/* Estilo para el botón Compartir */
+.btn-interaccion.btn-compartir {
+    color: #0066cc;
+    background: rgba(0, 102, 204, 0.08);
+    border-color: rgba(0, 102, 204, 0.2);
+}
+
+.btn-interaccion.btn-compartir:hover {
+    background: rgba(0, 102, 204, 0.18);
+    color: #004c99;
+}
+
+/* Etiqueta de re-publicación */
+.etiqueta-compartido {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0066cc;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==========================================
+   MÓDULO ÁLBUM DE FOTOS (DENTRO DEL PERFIL)
+   ========================================== */
+.seccion-album-perfil {
+    width: 100%;
+    margin-bottom: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.cabecera-album {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #1c1e21;
+}
+
+.btn-subir-album {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0066cc;
+    background: rgba(0, 102, 204, 0.12);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-subir-album:hover {
+    background: rgba(0, 102, 204, 0.22);
+}
+
+/* Cuadrícula para exactamente 4 fotos */
+.mosaico-album {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.item-foto-mosaico {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.item-foto-mosaico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+}
+
+.item-foto-mosaico:hover img {
+    transform: scale(1.05);
+}
+
+.album-vacio-texto {
+    grid-column: span 2;
+    font-size: 13px;
+    color: #65676b;
+    margin: 10px 0;
+}
+
+.btn-ver-mas-album {
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4b4c4e;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-ver-mas-album:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* Galería modal completa */
+.grid-galeria-completa {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.tarjeta-foto-galeria {
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta-foto-galeria img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.info-foto-galeria {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #4b4c4e;
+}
+
+/* ==========================================
+   ESTILOS PARA COMENTARIOS Y RESPUESTAS
+   ========================================== */
+.contenedor-comentarios {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tarjeta-comentario {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.cabecera-comentario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.foto-comentario {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nombre-comentario {
+    font-weight: 700;
+    color: #1c1e21;
+    font-size: 13px;
+}
+
+.fecha-comentario {
+    font-size: 11px;
+    color: #65676b;
+    margin-left: auto;
+}
+
+.texto-comentario {
+    color: #1c1e21;
+    margin: 4px 0 6px 0;
+    line-height: 1.35;
+}
+
+.btn-responder-comentario {
+    background: none;
+    border: none;
+    color: #0066cc;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.btn-responder-comentario:hover {
+    text-decoration: underline;
+}
+
+/* Hilos de Respuestas */
+.lista-respuestas {
+    margin-top: 8px;
+    margin-left: 20px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(0, 102, 204, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tarjeta-respuesta {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* ==========================================
+   LIMITACIÓN Y REACCIONES DE COMENTARIOS
+   ========================================== */
+.contenedor-comentarios {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+    /* Control de expansión vertical */
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+/* Personalización de la barra de scroll de comentarios */
+.contenedor-comentarios::-webkit-scrollbar {
+    width: 5px;
+}
+.contenedor-comentarios::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.tarjeta-comentario {
+    background: rgba(0, 0, 0, 0.03);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    text-align: left;
+    word-break: break-word; /* Evita que palabras muy largas rompan la tarjeta */
+}
+
+/* Acciones dentro del comentario (Like, Dislike, Responder) */
+.acciones-comentario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.btn-comentario-accion {
+    background: none;
+    border: none;
+    color: #65676b;
+    font-weight: 600;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.btn-comentario-accion:hover {
+    color: #0066cc;
+}
+
+/* ==========================================
+   CENTRO DE NOTIFICACIONES (FOCA)
+   ========================================== */
+.menu-notificaciones {
+    display: none;
+    position: absolute;
+    top: 50px;
+    left: 15px;
+    width: 280px;
+    max-height: 320px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.08);
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.item-notificacion {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    font-size: 12px;
+    color: #1c1e21;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.item-notificacion:last-child {
+    border-bottom: none;
+}
+
+.item-notificacion-nueva {
+    background: rgba(0, 102, 204, 0.06);
+    border-radius: 8px;
+}
+
+/* Previene el desplazamiento horizontal no deseado */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+/* Posición en escritorio */
+#btn-notificaciones-foca {
+    margin-left: 20px;
+    margin-right: 10px;
+}
+
+/* Ajuste automático para pantallas móviles (menos de 600px) */
+@media (max-width: 600px) {
+    #btn-notificaciones-foca {
+        margin-left: 5px;  /* Reduce el margen para no empujar la pantalla */
+        margin-right: 5px;
+    }
+}
+
+/* Grid y Tarjetas de Usuarios en Noticias */
+.grid-tarjetas-usuarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.tarjeta-usuario-presentacion {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.tarjeta-usuario-presentacion:hover {
+    transform: translateY(-3px);
+}
+
+.foto-tarjeta-usuario {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    border: 2px solid #0066cc;
+}
+
+.acciones-tarjeta-usuario {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.btn-stalkear, .btn-agregar-amigo {
+    flex: 1;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-stalkear {
+    background: #e4e6eb;
+    color: #050505;
+}
+
+.btn-stalkear:hover {
+    background: #d8dadf;
+}
+
+.btn-agregar-amigo {
+    background: #0066cc;
+    color: #ffffff;
+}
+
+.btn-agregar-amigo:hover {
+    background: #0052a3;
+}
+
+
+/* Modificación en style.css */
+.grid-tarjetas-usuarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 tarjetas por fila en escritorio */
+    gap: 15px;
+}
+
+/* Visor móvil: solo 1 tarjeta por fila */
+@media (max-width: 600px) {
+    .grid-tarjetas-usuarios {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   UNIFICACIÓN DE ANCHO PARA EL CHAT
+   ========================================== */
+.contenedor-ancho-foca {
+    max-width: 1050px;
+    margin: 20px auto;
+    padding: 0 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* CONTROL DE ANCHO Y PREVENCIÓN DE DISTORSIÓN EN PUBLICACIONES Y COMENTARIOS */
+.tarjeta-creador, 
+.tarjeta-comentario, 
+.tarjeta-respuesta {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word; /* Evita que palabras o links muy largos estiren la tarjeta */
+}
+
+/* ==========================================
+   SOLUCIÓN DEFINITIVA MODO OSCURO (MÁXIMA PRIORIDAD)
+   ========================================== */
+body.modo-oscuro {
+    background-color: #121212 !important;
+    color: #f0f2f5 !important;
+}
+
+/* Modifica TODOS los contenedores de cristal al tema oscuro */
+body.modo-oscuro .tarjeta-perfil,
+body.modo-oscuro .tarjeta-creador,
+body.modo-oscuro .contenedor-cristal-chat,
+body.modo-oscuro .tarjeta-amigo-chat,
+body.modo-oscuro .menu-ajustes,
+body.modo-oscuro .modal-contenido-info,
+body.modo-oscuro .tarjeta-comentario,
+body.modo-oscuro .tarjeta-respuesta {
+    background-color: rgba(20, 20, 25, 0.75) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+    color: #ffffff !important;
+}
+
+/* Oscurecer cuadros de texto de publicaciones y comentarios */
+body.modo-oscuro textarea,
+body.modo-oscuro #input-publicacion,
+body.modo-oscuro input[type="text"] {
+    background-color: rgba(35, 35, 40, 0.85) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.modo-oscuro textarea::placeholder,
+body.modo-oscuro input::placeholder {
+    color: #a0a0a0 !important;
+}
+
+/* Ajuste de colores de textos para legibilidad nocturna */
+body.modo-oscuro strong, 
+body.modo-oscuro p, 
+body.modo-oscuro h2, 
+body.modo-oscuro h3,
+body.modo-oscuro span,
+body.modo-oscuro .texto-publicacion-principal,
+body.modo-oscuro .texto-comentario {
+    color: #e4e6eb !important;
+}
+
+/* Adaptación de botones del menú en modo oscuro */
+body.modo-oscuro .menu-ajustes button {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ==========================================
+   BURBUJAS DE CHAT Y NOTIFICACIONES (MODO CLARO Y OSCURO)
+   ========================================== */
+
+/* Burbuja de mensajes recibidos (Por defecto en modo claro) */
+.burbuja-chat-recibida {
+    background: rgba(255, 255, 255, 0.92);
+    color: #1c1e21;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.burbuja-chat-recibida p {
+    color: #1c1e21;
+}
+
+/* MENÚ DE NOTIFICACIONES Y BURBUJAS EN MODO OSCURO */
+body.modo-oscuro #menu-desplegable-notificaciones,
+body.modo-oscuro .menu-notificaciones {
+    background-color: rgba(25, 25, 30, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #f0f2f5 !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.modo-oscuro .item-notificacion {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #f0f2f5 !important;
+}
+
+body.modo-oscuro .item-notificacion:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+body.modo-oscuro .burbuja-chat-recibida {
+    background: rgba(45, 45, 55, 0.95) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+body.modo-oscuro .burbuja-chat-recibida p {
+    color: #ffffff !important;
+}
+
+/* ==========================================
+   REGLA DE LA BARRA PRINCIPAL EN MODO OSCURO
+   ========================================== */
+
+/* Oscurece el contenedor de la barra principal */
+body.modo-oscuro .encabezado-principal,
+body.modo-oscuro header,
+body.modo-oscuro .barra-navegacion {
+    background-color: rgba(20, 20, 25, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Cambia el color de todos los textos y botones dentro de la barra a blanco */
+body.modo-oscuro .encabezado-principal .btn-nav,
+body.modo-oscuro .encabezado-principal button,
+body.modo-oscuro .encabezado-principal a,
+body.modo-oscuro .encabezado-principal span:not(.icono-logo) {
+    color: #f0f2f5 !important;
+}
+
+/* Mantiene el logo en azul o blanco según prefieras */
+body.modo-oscuro .logo-marca {
+    color: #3399ff !important;
+}
+
+/* ==========================================
+   MENÚ DE AJUSTES MÁS SÓLIDO (MENOS TRANSPARENTE)
+   ========================================== */
+
+/* Modo Claro: Fondo blanco casi sólido */
+.menu-ajustes {
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    border: 1px solid #e4e6eb !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Modo Oscuro: Fondo oscuro profundo casi sólido */
+body.modo-oscuro .menu-ajustes {
+    background-color: rgba(22, 22, 28, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ==========================================
+   MENÚ DESPLEGABLE DE EMOJIS (CHAT)
+   ========================================== */
+/* ==========================================
+   MENÚ DE EMOJIS DESVINCULADO (NO SE CORTA)
+   ========================================== */
+.menu-emojis-flotante {
+    position: fixed !important;
+    bottom: 80px !important; /* Distancia respecto al borde inferior de la pantalla */
+    right: 20px;
+    width: 280px;
+    height: 220px;
+    background-color: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #e4e6eb;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    z-index: 999999 !important; /* Por encima de todo el chat */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: aparecerModal 0.2s ease-out;
+}
+
+body.modo-oscuro .menu-emojis-flotante {
+    background-color: rgba(25, 25, 30, 0.98) !important;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* En móviles aseguramos que no se salga de la pantalla por la derecha */
+@media (max-width: 600px) {
+    .menu-emojis-flotante {
+        right: 12px !important;
+        width: 260px !important;
+        bottom: 75px !important;
+    }
+}
+body.modo-oscuro .menu-emojis-flotante {
+    background-color: rgba(25, 25, 30, 0.98) !important;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.categorias-emojis {
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.modo-oscuro .categorias-emojis {
+    border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.categoria-emoji-item {
+    cursor: pointer;
+    font-size: 18px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: transform 0.15s ease;
+}
+
+.categoria-emoji-item:hover {
+    transform: scale(1.2);
+}
+
+.grid-emojis {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    overflow-y: auto;
+    max-height: 160px;
+    padding-right: 4px;
+}
+
+.emoji-btn {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    transition: background 0.15s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .emoji-btn:hover {
+        background-color: rgba(0, 0, 0, 0.08);
+        transform: scale(1.15);
+    }
+    body.modo-oscuro .emoji-btn:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+}
+
+.btn-icono-chat {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-icono-chat:active {
+    transform: scale(0.9);
+}
+
+/* ==========================================
+   BURBUJAS FLOTANTES DE CHAT (MÁS GRANDES)
+   ========================================== */
+.contenedor-burbujas-flotantes {
+    position: fixed;
+    bottom: 80px; /* Un pelín más arriba para dejar espacio al nuevo tamaño */
+    right: 20px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+    z-index: 99999;
+    align-items: flex-end;
+}
+
+.burbuja-amigo-flotante {
+    position: relative;
+    width: 62px;  /* 👈 Antes 52px */
+    height: 62px; /* 👈 Antes 52px */
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: flotarEntrada 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+    .burbuja-amigo-flotante:hover {
+        transform: scale(1.08);
+    }
+}
+
+.burbuja-amigo-flotante:active {
+    transform: scale(0.92);
+}
+
+.burbuja-amigo-flotante img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid rgba(255, 255, 255, 0.95);
+}
+
+body.modo-oscuro .burbuja-amigo-flotante img {
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Badge rojo ajustado al nuevo tamaño */
+.badge-burbuja-chat {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    background: #ff3b30;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 7px;
+    border-radius: 12px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Burbuja especial de "+N más" */
+.burbuja-mas-chats {
+    background: rgba(0, 102, 204, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 17px;
+    border: 2.5px solid #ffffff;
+}
+
+body.modo-oscuro .burbuja-mas-chats {
+    background: rgba(30, 30, 40, 0.95);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Adaptación responsive para pantallas móviles */
+@media (max-width: 600px) {
+    .contenedor-burbujas-flotantes {
+        bottom: 75px;
+        right: 14px;
+        gap: 10px;
+    }
+    .burbuja-amigo-flotante {
+        width: 54px;  /* 👈 Antes 46px */
+        height: 54px; /* 👈 Antes 46px */
+    }
+}
+
+/* Estilo limpio para los botones de acción en las publicaciones */
+.btn-icono-accion {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 50%;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.btn-eliminar-x {
+    color: #dc3545; /* Rojo suave para la X */
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.btn-eliminar-x:hover {
+    background: rgba(220, 53, 69, 0.15);
+    transform: scale(1.1);
+}
+
+/* Botón discreto de 3 puntos en las publicaciones */
+.btn-tres-puntos {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: #65676b;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 50%;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-tres-puntos:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    color: #000000;
+}
+
+body.modo-oscuro .btn-tres-puntos {
+    color: #b0b3b8;
+}
+
+body.modo-oscuro .btn-tres-puntos:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+/* ==========================================
+   PANEL DE ADMINISTRACIÓN Y MODERACIÓN
+   ========================================== */
+.modal-admin-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-admin-contenido {
+    background: #ffffff;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+body.modo-oscuro .modal-admin-contenido {
+    background: #1e1e24;
+    color: #ffffff;
+}
+
+.modal-admin-cabecera {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.modo-oscuro .modal-admin-cabecera {
+    border-bottom-color: rgba(255,255,255,0.1);
+}
+
+.modal-admin-cuerpo {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tarjeta-denuncia-item {
+    background: rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+body.modo-oscuro .tarjeta-denuncia-item {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.denuncia-info-cabecera {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.denuncia-fecha {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.denuncia-motivo {
+    margin: 4px 0 10px 0;
+    font-size: 13px;
+    color: #dc3545;
+}
+
+.denuncia-contenido-preview {
+    background: rgba(255,255,255,0.7);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    border-left: 3px solid #0066cc;
+}
+
+body.modo-oscuro .denuncia-contenido-preview {
+    background: rgba(0,0,0,0.3);
+}
+
+.denuncia-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-admin-aprobar, .btn-admin-rechazar {
+    flex: 1;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-admin-aprobar {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-admin-rechazar {
+    background: rgba(0,0,0,0.1);
+    color: inherit;
+}
+
+.btn-cerrar-modal {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Botón de Administración en la barra superior */
+.btn-admin-nav {
+    background: rgba(0, 102, 204, 0.12) !important;
+    color: #0066cc !important;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+body.modo-oscuro .btn-admin-nav {
+    background: rgba(0, 102, 204, 0.3) !important;
+    color: #66b2ff !important;
+}
+
+.modal-admin-contenido {
+    background: #ffffff;
+    width: 100%;
+    max-width: 620px !important; /* Aumentamos el ancho máximo a 620px */
+    max-height: 88vh;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ==========================================
+   TARJETA Y FOTO DE PERFIL (CENTRADA Y CON PADDING)
+   ========================================== */
+.tarjeta-perfil {
+    border-radius: 20px !important;    /* Recupera las esquinas suavizadas */
+    padding: 32px 24px;                 /* Recupera el espacio superior e interno */
+    text-align: center;
+    width: 100%;
+    overflow: hidden;
+}
+
+.contenido-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;               /* Centra todo el contenido verticalmente */
+    width: 100%;
+}
+
+/* Contenedor de la foto de perfil */
+.foto-perfil-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    width: 100%;
+}
+
+/* Foto de perfil centrada */
+.foto-perfil {
+    width: 288px;
+    height: 288px;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    object-fit: cover;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.foto-perfil:hover {
+    transform: scale(1.02);
+    filter: brightness(0.95);
+}
+/* ==========================================
+   ESTILOS DE LA LISTA DE BLOQUEADOS
+   ========================================== */
+
+.lista-bloqueados-contenedor {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 6px 2px;
+}
+
+.tarjeta-usuario-bloqueado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(125, 125, 125, 0.1); /* Adaptable a fondo claro y oscuro */
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(125, 125, 125, 0.2);
+}
+
+.info-usuario-bloqueado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.foto-usuario-bloqueado {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0066cc;
+}
+
+.nombre-usuario-bloqueado {
+    font-size: 14px;
+    font-weight: 700;
+    color: inherit !important; /* Mantiene legibilidad según el tema */
+}
+
+.btn-desbloquear-usuario {
+    background: #28a745;
+    color: #ffffff !important;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Regla especial cuando el body activa la clase de modo oscuro */
+body.modo-oscuro .nombre-usuario-bloqueado,
+body.modo-oscuro #infoCuerpo,
+body.modo-oscuro #infoTitulo {
+    color: #ffffff !important;
+}
+
+/* ==========================================
+   TAMAÑO Y FORMATO DE PUBLICACIONES EN PC
+   ========================================== */
+
+/* Contenedor de la imagen en la tarjeta del feed */
+.publicacion-imagen-contenedor,
+.tarjeta-post .post-imagen {
+    width: 100%;
+    /* Permitimos más altura vertical en pantallas de escritorio */
+    max-height: 650px; 
+    background-color: #000000; /* Fondo negro elegante si la foto es vertical */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* La imagen dentro de la publicación */
+.publicacion-imagen-contenedor img,
+.tarjeta-post img.imagen-publicacion {
+    width: 100%;
+    height: auto;
+    max-height: 650px;
+    /* 'contain' evita que la foto se recorte, mostrando la imagen completa */
+    object-fit: contain; 
+}
+
+/* Altura elegante y sin recortes para las fotos de las publicaciones */
+.foto-post-publicacion {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 650px !important;
+    object-fit: contain !important;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* ==========================================
+   VISOR A PANTALLA COMPLETA REAL (PC Y MÓVIL)
+   ========================================== */
+
+/* Fondo oscuro que cubre toda la pantalla */
+.visor-overlay-fullscreen {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.95) !important;
+    z-index: 9999999 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+/* Botón cerrar arriba a la derecha */
+.btn-cerrar-visor-fullscreen {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000000;
+    transition: background 0.2s;
+}
+
+.btn-cerrar-visor-fullscreen:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Estructura del contenido interno */
+.contenido-visor-fullscreen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Contenedor gigante para la imagen */
+.area-imagen-fullscreen {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0; /* Permite escalado correcto */
+}
+
+/* La imagen abarcando todo el tamaño visible sin deformarse */
+.imagen-fullscreen-real {
+    max-width: 95vw !important;
+    max-height: 82vh !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* Botones de navegación (anterior / siguiente) */
+.btn-nav-visor {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+}
+.btn-nav-izq { left: 15px; }
+.btn-nav-der { right: 15px; }
+
+.contador-visor-fullscreen {
+    position: absolute;
+    bottom: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Detalles del usuario e interacciones abajo */
+.detalles-visor-fullscreen {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(30, 30, 35, 0.85);
+    color: #ffffff;
+    padding: 16px;
+    border-radius: 14px;
+    margin-top: 12px;
+}
+
+.cabecera-post-visor {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+    opacity: 0.9;
+}
+
+.texto-visor {
+    font-size: 15px;
+    margin: 6px 0;
+    text-align: left;
+}
+
+/* ==========================================
+   LAYOUT PROFESIONAL FULLSCREEN (PC Y MÓVIL)
+   ========================================== */
+
+.visor-overlay-fullscreen {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(10, 10, 12, 0.96) !important;
+    z-index: 9999999 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(12px);
+}
+
+.btn-cerrar-visor-fullscreen {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: none;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000000;
+    transition: background 0.2s;
+}
+
+.btn-cerrar-visor-fullscreen:hover {
+    background: rgba(220, 53, 69, 0.8);
+}
+
+/* 🖥️ LAYOUT EN PC: IMAGEN IZQUIERDA, PANEL DERECHA */
+.contenido-visor-fullscreen {
+    width: 95vw;
+    height: 90vh;
+    display: flex;
+    flex-direction: row; /* En PC los elementos van lado a lado */
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.area-imagen-fullscreen {
+    position: relative;
+    flex: 1; /* Ocupa todo el espacio izquierdo restante */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.imagen-fullscreen-real {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
+/* PANEL LATERAL DE COMENTARIOS Y DETALLES EN PC */
+.detalles-visor-fullscreen {
+    width: 380px; /* Ancho lateral estilo Instagram */
+    background: rgba(25px, 25px, 30px, 0.95);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cabecera-post-visor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.foto-avatar-visor {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.info-user-visor {
+    display: flex;
+    flex-direction: column;
+}
+
+.fecha-visor {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.texto-visor {
+    font-size: 15px;
+    margin: 14px 0;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.interacciones-visor {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seccion-comentarios-scroll {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 12px;
+    padding-right: 4px;
+}
+
+/* 📱 LAYOUT EN MÓVIL (PANTALLAS DE MENOS DE 768px) */
+@media (max-width: 768px) {
+    .contenido-visor-fullscreen {
+        flex-direction: column; /* En móvil van arriba y abajo */
+        height: 98vh;
+        width: 98vw;
+        gap: 10px;
+    }
+
+    .detalles-visor-fullscreen {
+        width: 100%;
+        max-height: 40vh;
+        padding: 14px;
+    }
+
+    .area-imagen-fullscreen {
+        max-height: 55vh;
+    }
+}
+
+/* ==========================================
+   BOTONES DE REACCIÓN COMPACTOS Y UNIFICADOS
+   ========================================== */
+
+/* Contenedor general de acciones */
+.acciones-comentario,
+.interacciones-post,
+.acciones-respuesta {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    margin-top: 8px !important;
+}
+
+/* Botón base unificado para posts, comentarios y respuestas */
+.btn-interaccion,
+.btn-comentario-accion,
+.btn-respuesta-accion {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: currentColor !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    user-select: none !important;
+}
+
+/* Efecto Hover */
+.btn-interaccion:hover,
+.btn-comentario-accion:hover,
+.btn-respuesta-accion:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-1px);
+}
+
+/* Botón especial de Reportar / Denunciar */
+.btn-reportar-comentario {
+    background: rgba(220, 53, 69, 0.1) !important;
+    color: #ff4d4d !important;
+    border: 1px solid rgba(220, 53, 69, 0.3) !important;
+}
+
+.btn-reportar-comentario:hover {
+    background: rgba(220, 53, 69, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* Ajustes para tarjetas de respuestas anidadas */
+.tarjeta-respuesta {
+    margin-left: 28px !important;
+    margin-top: 6px !important;
+    padding: 8px 12px !important;
+    border-left: 2px solid rgba(0, 102, 204, 0.4) !important;
+    background: rgba(0, 0, 0, 0.15) !important;
+    border-radius: 0 10px 10px 0 !important;
+}
+
+#badge-admin-denuncias {
+    animation: pulsoAlerta 1.5s infinite;
+}
+
+@keyframes pulsoAlerta {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+    70% { transform: scale(1.15); box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+/* ==========================================
+   PULSO DE ALERTA UNIFICADO DE ADMIN Y FOCA
+   ========================================== */
+
+/* 1. La animación original exacta de Admin */
+@keyframes pulsoAlerta {
+    0% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); 
+    }
+    70% { 
+        transform: scale(1.15); 
+        box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); 
+    }
+    100% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); 
+    }
+}
+
+/* 2. Aplicamos la misma animación e identidad visual a ambos badges */
+#badge-admin-denuncias,
+#badge-notificaciones {
+    animation: pulsoAlerta 1.5s infinite !important;
+    border-radius: 50px !important;
+    transform-origin: center center !important;
+}
+
+#btn-notificaciones-foca:active {
+    transform: scale(0.88) !important;
+    transition: transform 0.1s ease !important;
+}
+
+/* ==========================================
+   ANIMACIÓN FLOTANTE Y SALUDO PARA LA FOCA 🦭
+   ========================================== */
+
+/* 1. Animación continua de flotación */
+@keyframes focaFlotando {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* 2. Animación al pasar el ratón (Hover) */
+@keyframes focaSaludo {
+    0% { transform: scale(1) rotate(0deg); }
+    25% { transform: scale(1.15) rotate(-10deg); }
+    75% { transform: scale(1.15) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Aplicación al contenedor de la foca */
+#btn-notificaciones-foca {
+    display: inline-block !important;
+    transition: transform 0.3s ease !important;
+    animation: focaFlotando 3s infinite ease-in-out !important;
+}
+
+#btn-notificaciones-foca:hover {
+    animation: focaSaludo 0.5s ease-in-out !important;
+}
+
+/* ==========================================
+   MICRO-INTERACCIONES Y VIDA A LOS BOTONES 🚀
+   ========================================== */
+
+/* 1. Transición suave y estado base */
+.interacciones-post .btn-interaccion {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    backdrop-filter: blur(4px);
+    user-select: none;
+}
+
+/* 2. Efecto Elevación y Brillo al pasar el ratón (Hover) */
+.interacciones-post .btn-interaccion:hover {
+    transform: translateY(-2px) scale(1.04) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* 3. Efecto de compresión/pulsación al hacer clic (Active) */
+.interacciones-post .btn-interaccion:active {
+    transform: translateY(1px) scale(0.92) !important;
+    transition: transform 0.08s ease !important;
+}
+
+/* 4. Resplandor Neón sin salto global */
+.interacciones-post .btn-interaccion[style*="background: #0066cc"],
+.interacciones-post .btn-interaccion[style*="background: rgb(0, 102, 204)"] {
+    box-shadow: 0 0 14px rgba(0, 102, 204, 0.6) !important;
+}
+
+.interacciones-post .btn-interaccion[style*="background: #dc3545"],
+.interacciones-post .btn-interaccion[style*="background: rgb(220, 53, 69)"] {
+    box-shadow: 0 0 14px rgba(220, 53, 69, 0.6) !important;
+}
+
+/* 5. Animación de "Pop" ÚNICA para el botón presionado */
+.btn-interaccion.animar-pop {
+    animation: popBoton 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+@keyframes popBoton {
+    0% { transform: scale(0.85); }
+    50% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================
+   EFECTO PARTÍCULAS CONFETI EN ME GUSTA 👍
+   ========================================== */
+
+.particula-like {
+    position: fixed !important;
+    pointer-events: none !important;
+    font-size: 18px !important;
+    z-index: 9999999 !important;
+    animation: volarParticula 0.75s ease-out forwards !important;
+    user-select: none !important;
+}
+
+@keyframes volarParticula {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(var(--rot));
+    }
+}
+
+/* Limpieza de capas internas y filtros en botones activos */
+button.btn-interaccion[style*="#0066cc"],
+button.btn-interaccion[style*="#0066cc"] * {
+    background-color: #0066cc !important;
+    color: #ffffff !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+button.btn-interaccion[style*="#dc3545"],
+button.btn-interaccion[style*="#dc3545"] * {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/* ==========================================
+   ESTADOS ACTIVOS DEFINITIVOS PARA BOTONES
+   ========================================== */
+
+/* Estado Activo Me Gusta (Azul Neón) */
+.btn-interaccion.btn-like-activo {
+    background: #0066cc !important;
+    background-color: #0066cc !important;
+    color: #ffffff !important;
+    border-color: #0052a5 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 12px rgba(0, 102, 204, 0.6) !important;
+}
+
+/* Estado Activo No Me Gusta (Rojo Neón) */
+.btn-interaccion.btn-dislike-activo {
+    background: #dc3545 !important;
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    border-color: #bd2130 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 12px rgba(220, 53, 69, 0.6) !important;
+}
+
+/* ==========================================
+   CONFETI SOBRE MODALES Y VISORES AMPLIADOS
+   ========================================== */
+.particula-like {
+    position: fixed !important;
+    pointer-events: none !important;
+    font-size: 20px !important;
+    z-index: 2147483647 !important; /* Capa máxima por encima de cualquier visor */
+    animation: volarParticula 0.75s ease-out forwards !important;
+    user-select: none !important;
+}
+
+@keyframes volarParticula {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(var(--rot));
+    }
+}
+
+/* PANEL FLOTANTE DE REACCIONES */
+.contenedor-reaccion-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.panel-reacciones-flotante {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    background: rgba(20, 20, 20, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 30px;
+    padding: 6px 12px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.panel-reacciones-flotante.activo {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.emoji-reaccion {
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    user-select: none;
+}
+
+.emoji-reaccion:hover {
+    transform: scale(1.45) translateY(-4px);
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* ==========================================
+   ESTILOS DE HISTORIAS Y PUBLICACIONES
+   ========================================== */
+
+/* Carrusel de Historias */
+.historia-item-carrusel {
+    flex: 0 0 auto;
+    text-align: center;
+    cursor: pointer;
+}
+
+.historia-aro-gradiente {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Gradiente dinámico si no ha sido vista */
+    background: linear-gradient(45deg, #0066cc, #ff007f, #7928ca);
+}
+
+.historia-item-carrusel.vista .historia-aro-gradiente {
+    background: rgba(125, 125, 125, 0.3); /* Aro gris si ya se vio */
+}
+
+.historia-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #1a1a1a;
+}
+
+.historia-nombre-autor {
+    font-size: 11px;
+    margin-top: 6px;
+    display: block;
+    opacity: 0.9;
+    max-width: 66px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tarjeta de Publicación */
+.tarjeta-post-muro {
+    margin-top: 20px;
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03); /* Fondo muy sutil */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.post-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.post-autor-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.post-autor-info {
+    flex: 1;
+}
+
+.post-autor-nombre {
+    font-size: 16px;
+}
+
+.post-subtitulo {
+    font-size: 11px;
+    color: #0066cc;
+    margin: 0;
+}
+
+.post-fecha {
+    font-size: 12px;
+    opacity: 0.7;
+    margin: 0;
+}
+
+.btn-opciones-post {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    opacity: 0.7;
+    cursor: pointer;
+}
+
+.post-texto-principal {
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0;
+    word-break: break-word;
+}
+
+.post-media-contenedor {
+    margin-top: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #000;
+}
+
+.post-media-contenedor img,
+.post-media-contenedor video {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Interacciones */
+.post-interacciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.btn-interaccion {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-interaccion:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Panel de Reacciones (simplificado) */
+.contenedor-reaccion-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+}
+
+.panel-reacciones-flotante {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: #1a1a1a;
+    padding: 8px;
+    border-radius: 20px;
+    display: none; /* Se activa con JS */
+    gap: 10px;
+    z-index: 10;
+}
+
+.contenedor-reaccion-wrapper:hover .panel-reacciones-flotante {
+    display: flex;
+}
+
+.emoji-reaccion {
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.emoji-reaccion:hover {
+    transform: scale(1.3);
+}
+
+/* Mantiene la barra visible mientras pasas el mouse por encima */
+.panel-reacciones-flotante {
+    padding-bottom: 12px; /* Crea un 'puente' invisible para el mouse */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
